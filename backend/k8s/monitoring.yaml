@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: monitoring-notes
+  namespace: dwip
+data:
+  stack: prometheus-grafana-loki
+  note: Install kube-prometheus-stack and Loki with Helm, then scrape dwip-api and celery-worker pods.

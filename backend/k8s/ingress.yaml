@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dwip-ingress
+  namespace: dwip
+spec:
+  rules:
+    - host: dwip.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dwip-api
+                port:
+                  number: 80

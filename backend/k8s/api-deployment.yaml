@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dwip-api
+  namespace: dwip
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dwip-api
+  template:
+    metadata:
+      labels:
+        app: dwip-api
+    spec:
+      containers:
+        - name: api
+          image: dwip-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: dwip-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dwip-api
+  namespace: dwip
+spec:
+  selector:
+    app: dwip-api
+  ports:
+    - port: 80
+      targetPort: 8000
